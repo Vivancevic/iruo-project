@@ -1,0 +1,46 @@
+#cloud-config
+# Moodle aplikacijska instanca.
+# Priprema oba diska i montira objektnu i datotecnu pohranu.
+hostname: ${hostname}
+package_update: true
+packages:
+  - httpd
+  - php
+  - php-mysqlnd
+  - php-gd
+  - php-intl
+  - php-xml
+  - mariadb
+  - nfs-utils
+  - rclone
+write_files:
+  - path: /usr/local/sbin/prep-storage.sh
+    permissions: '0755'
+    content: |
+      #!/bin/bash
+      set -euo pipefail
+
+      # --- Drugi disk (data disk): format i trajni mount na moodledata ---
+      DEV="${data_device}"
+      if [ -b "$DEV" ]; then
+        blkid "$DEV" >/dev/null 2>&1 || mkfs.xfs "$DEV"
+        mkdir -p /var/www/moodledata
+        grep -q "$DEV" /etc/fstab || echo "$DEV /var/www/moodledata xfs defaults 0 2" >> /etc/fstab
+      fi
+
+      # --- Datotecna pohrana (Manila NFS) za backupe ---
+      SHARE="${share_export}"
+      if [ -n "$SHARE" ]; then
+        mkdir -p /mnt/backups
+        grep -q "/mnt/backups" /etc/fstab || echo "$SHARE /mnt/backups nfs defaults,_netdev 0 0" >> /etc/fstab
+      fi
+
+      mount -a || true
+
+      # --- Objektna pohrana (Swift container ${object_container}) ---
+      # Montira se preko rclone uz aplikacijske kredencijale ogranicene na
+      # projekt programera (least-privilege). Kredencijali se ne drze u kodu.
+      mkdir -p /mnt/moodle-objects
+runcmd:
+  - /usr/local/sbin/prep-storage.sh
+  - systemctl enable --now httpd

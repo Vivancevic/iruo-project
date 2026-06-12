@@ -1,0 +1,20 @@
+#cloud-config
+# Jump host / DevOps lead bastion.
+# IP forwarding je iskljucen kako jump host ne bi prosljedivao promet izmedu
+# mreza programera (programeri ostaju medusobno izolirani).
+hostname: ts-test-shared-jump
+package_update: true
+packages:
+  - vim
+  - tmux
+  - bind-utils
+write_files:
+  - path: /etc/sysctl.d/99-no-forward.conf
+    content: |
+      net.ipv4.ip_forward=0
+  - path: /etc/motd
+    content: |
+      TechSprint jump host / DevOps lead bastion.
+      Jedina javna tocka pristupa. Odavde se SSH-a na instance programera.
+runcmd:
+  - sysctl --system

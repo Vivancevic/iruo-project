@@ -1,0 +1,14 @@
+#cloud-config
+# Azure jump host / DevOps lead bastion. IP forwarding iskljucen.
+hostname: ts-test-hub-jump
+package_update: true
+packages:
+  - vim
+  - tmux
+  - bind-utils
+write_files:
+  - path: /etc/sysctl.d/99-no-forward.conf
+    content: |
+      net.ipv4.ip_forward=0
+runcmd:
+  - sysctl --system

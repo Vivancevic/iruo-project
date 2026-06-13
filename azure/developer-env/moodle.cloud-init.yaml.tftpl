@@ -1,0 +1,42 @@
+#cloud-config
+# Moodle aplikacijska instanca (Azure).
+hostname: ${hostname}
+package_update: true
+packages:
+  - httpd
+  - php
+  - php-mysqlnd
+  - php-gd
+  - php-intl
+  - php-xml
+  - mariadb
+  - cifs-utils
+write_files:
+  - path: /usr/local/sbin/prep-storage.sh
+    permissions: '0755'
+    content: |
+      #!/bin/bash
+      set -euo pipefail
+
+      # --- Drugi disk (Azure data managed disk, LUN ${data_lun}) ---
+      DEV="/dev/disk/azure/scsi1/lun${data_lun}"
+      if [ -b "$DEV" ]; then
+        blkid "$DEV" >/dev/null 2>&1 || mkfs.xfs "$DEV"
+        mkdir -p /var/www/moodledata
+        grep -q "moodledata" /etc/fstab || echo "$DEV /var/www/moodledata xfs defaults,nofail 0 2" >> /etc/fstab
+      fi
+
+      # --- Datotecna pohrana (Azure Files / SMB) za backupe ---
+      # //${storage_account}.file.core.windows.net/${file_share}
+      # Kredencijali (storage key ili SAS) se ne drze u kodu; dohvacaju se
+      # iz Key Vaulta ili instance metadata. Mount tocka:
+      mkdir -p /mnt/backups
+
+      # --- Objektna pohrana (Blob container ${object_container}) ---
+      # Pristup preko user-assigned Managed Identity (rola Storage Blob Data
+      # Contributor), bez kljuceva u kodu. Moodle koristi object storage plugin
+      # ili azcopy/blobfuse za /mnt/moodle-objects.
+      mkdir -p /mnt/moodle-objects
+runcmd:
+  - /usr/local/sbin/prep-storage.sh
+  - systemctl enable --now httpd

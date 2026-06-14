@@ -1,0 +1,102 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="OpenStack arhitektura" id="os-arch-1">
+    <mxGraphModel dx="1040" dy="760" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="800" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="title" value="OpenStack arhitektura - TechSprint (po programeru izolirana okolina)" style="text;html=1;fontSize=16;fontStyle=1;align=center;" vertex="1" parent="1">
+          <mxGeometry x="200" y="10" width="700" height="30" as="geometry" />
+        </mxCell>
+
+        <mxCell id="inet" value="Internet" style="ellipse;shape=cloud;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="470" y="45" width="130" height="70" as="geometry" />
+        </mxCell>
+
+        <mxCell id="prov" value="Vanjska mreza: provider-datacentre" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="120" y="145" width="820" height="36" as="geometry" />
+        </mxCell>
+
+        <mxCell id="jump" value="Jump host / DevOps lead bastion&#10;(jedini floating IP, multi-homed)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="430" y="210" width="210" height="56" as="geometry" />
+        </mxCell>
+
+        <!-- Container dev 1 -->
+        <mxCell id="c1" value="Okolina programera: luka-lukic" style="rounded=1;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#6c8ebf;verticalAlign=top;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="60" y="320" width="460" height="360" as="geometry" />
+        </mxCell>
+        <mxCell id="r1" value="Router&#10;(SNAT -&gt; internet)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="80" y="358" width="150" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="net1" value="ts-test-luka-lukic-net&#10;10.10.1.0/24" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="80" y="416" width="420" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="lb1" value="Octavia LB&#10;(interni)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="80" y="466" width="130" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="vm1a" value="moodle-01&#10;2 vCPU / 4 GB&#10;OS + data disk" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="250" y="462" width="115" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="vm1b" value="moodle-02&#10;2 vCPU / 4 GB&#10;OS + data disk" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="375" y="462" width="115" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="sw1" value="Swift&#10;objektna pohrana" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="80" y="556" width="180" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="mn1" value="Manila NFS&#10;(backup)" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="300" y="556" width="190" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- Container dev 2 -->
+        <mxCell id="c2" value="Okolina programera: marko-maric" style="rounded=1;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#6c8ebf;verticalAlign=top;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="560" y="320" width="460" height="360" as="geometry" />
+        </mxCell>
+        <mxCell id="r2" value="Router&#10;(SNAT -&gt; internet)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="580" y="358" width="150" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="net2" value="ts-test-marko-maric-net&#10;10.10.2.0/24" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="580" y="416" width="420" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="lb2" value="Octavia LB&#10;(interni)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="580" y="466" width="130" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="vm2a" value="moodle-01&#10;2 vCPU / 4 GB&#10;OS + data disk" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="750" y="462" width="115" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="vm2b" value="moodle-02&#10;2 vCPU / 4 GB&#10;OS + data disk" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="875" y="462" width="115" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="sw2" value="Swift&#10;objektna pohrana" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="580" y="556" width="180" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="mn2" value="Manila NFS&#10;(backup)" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="800" y="556" width="190" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="leg" value="Iscrtkana linija od jump hosta = SSH / mgmt pristup na instance.&#10;Tagovi na svim resursima: project=techsprint, environment=testing.&#10;Programeri se medusobno ne vide (odvojene mreze + security grupe), jump host ne forwarda promet medu njima.&#10;IAM (Keystone projekti/useri/role) prikazan je na zasebnom dijagramu." style="text;html=1;align=left;verticalAlign=top;fillColor=#f5f5f5;strokeColor=#999999;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="60" y="700" width="960" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- Edges -->
+        <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;" edge="1" parent="1" source="inet" target="prov"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e2" value="floating IP" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" edge="1" parent="1" source="prov" target="jump"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;" edge="1" parent="1" source="jump" target="net1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;" edge="1" parent="1" source="jump" target="net2"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e5" value="internet" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" edge="1" parent="1" source="r1" target="prov"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e6" value="internet" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" edge="1" parent="1" source="r2" target="prov"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;" edge="1" parent="1" source="r1" target="net1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;" edge="1" parent="1" source="r2" target="net2"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;" edge="1" parent="1" source="net1" target="lb1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;" edge="1" parent="1" source="net2" target="lb2"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e11" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.8;entryX=0;entryY=0.85;" edge="1" parent="1" source="lb1" target="vm1a"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e12" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=1;entryX=0;entryY=0.8;" edge="1" parent="1" source="lb1" target="vm1b"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="145" y="540"/><mxPoint x="370" y="540"/><mxPoint x="370" y="513"/></Array></mxGeometry></mxCell>
+        <mxCell id="e13" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.8;entryX=0;entryY=0.85;" edge="1" parent="1" source="lb2" target="vm2a"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e14" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=1;entryX=0;entryY=0.8;" edge="1" parent="1" source="lb2" target="vm2b"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="645" y="540"/><mxPoint x="870" y="540"/><mxPoint x="870" y="513"/></Array></mxGeometry></mxCell>
+        <mxCell id="e15" value="mount" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;endArrow=open;exitX=0.25;exitY=1;" edge="1" parent="1" source="vm1a" target="sw1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e16" value="mount" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;endArrow=open;exitX=0.75;exitY=1;" edge="1" parent="1" source="vm1b" target="mn1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e17" value="mount" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;endArrow=open;exitX=0.25;exitY=1;" edge="1" parent="1" source="vm2a" target="sw2"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e18" value="mount" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;endArrow=open;exitX=0.75;exitY=1;" edge="1" parent="1" source="vm2b" target="mn2"><mxGeometry relative="1" as="geometry" /></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

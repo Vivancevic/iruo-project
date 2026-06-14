@@ -1,0 +1,69 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Azure arhitektura" id="az-arch-1">
+    <mxGraphModel dx="1040" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1120" pageHeight="820" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="title" value="Azure arhitektura - TechSprint (hub-spoke, izolirana okolina po programeru)" style="text;html=1;fontSize=16;fontStyle=1;align=center;" vertex="1" parent="1">
+          <mxGeometry x="180" y="10" width="760" height="30" as="geometry" />
+        </mxCell>
+
+        <mxCell id="inet" value="Internet" style="ellipse;shape=cloud;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="490" y="45" width="130" height="70" as="geometry" />
+        </mxCell>
+
+        <mxCell id="hub" value="Hub  (RG: ts-test-hub-rg)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#82b366;verticalAlign=top;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="370" y="140" width="370" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="pubip" value="Public IP&#10;(jedini javni)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1"><mxGeometry x="390" y="175" width="110" height="44" as="geometry" /></mxCell>
+        <mxCell id="jump" value="Jump host / lead bastion&#10;(Standard_B1s)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1"><mxGeometry x="520" y="175" width="200" height="44" as="geometry" /></mxCell>
+        <mxCell id="hubvnet" value="hub VNet  10.20.0.0/24" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1"><mxGeometry x="390" y="255" width="330" height="32" as="geometry" /></mxCell>
+
+        <!-- Spoke 1 -->
+        <mxCell id="s1" value="Spoke  (RG: ts-test-luka-lukic-rg)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#6c8ebf;verticalAlign=top;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="50" y="370" width="470" height="350" as="geometry" />
+        </mxCell>
+        <mxCell id="vnet1" value="ts-test-luka-lukic-vnet  10.20.1.0/24" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1"><mxGeometry x="70" y="408" width="430" height="32" as="geometry" /></mxCell>
+        <mxCell id="nsg1" value="NSG + ASG&#10;(moodle)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1"><mxGeometry x="70" y="452" width="130" height="44" as="geometry" /></mxCell>
+        <mxCell id="lb1" value="Interni LB" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1"><mxGeometry x="70" y="516" width="130" height="50" as="geometry" /></mxCell>
+        <mxCell id="vm1a" value="moodle-01&#10;Standard_B2s&#10;2 managed diska" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1"><mxGeometry x="240" y="452" width="120" height="64" as="geometry" /></mxCell>
+        <mxCell id="vm1b" value="moodle-02&#10;Standard_B2s&#10;2 managed diska" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1"><mxGeometry x="370" y="452" width="120" height="64" as="geometry" /></mxCell>
+        <mxCell id="sa1" value="Storage Account&#10;(Blob + Files)" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1"><mxGeometry x="300" y="556" width="180" height="58" as="geometry" /></mxCell>
+        <mxCell id="mi1" value="Managed Identity&#10;(Blob, least-priv)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1"><mxGeometry x="70" y="596" width="160" height="44" as="geometry" /></mxCell>
+
+        <!-- Spoke 2 -->
+        <mxCell id="s2" value="Spoke  (RG: ts-test-marko-maric-rg)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#6c8ebf;verticalAlign=top;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="570" y="370" width="470" height="350" as="geometry" />
+        </mxCell>
+        <mxCell id="vnet2" value="ts-test-marko-maric-vnet  10.20.2.0/24" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1"><mxGeometry x="590" y="408" width="430" height="32" as="geometry" /></mxCell>
+        <mxCell id="nsg2" value="NSG + ASG&#10;(moodle)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1"><mxGeometry x="590" y="452" width="130" height="44" as="geometry" /></mxCell>
+        <mxCell id="lb2" value="Interni LB" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1"><mxGeometry x="590" y="516" width="130" height="50" as="geometry" /></mxCell>
+        <mxCell id="vm2a" value="moodle-01&#10;Standard_B2s&#10;2 managed diska" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1"><mxGeometry x="760" y="452" width="120" height="64" as="geometry" /></mxCell>
+        <mxCell id="vm2b" value="moodle-02&#10;Standard_B2s&#10;2 managed diska" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1"><mxGeometry x="890" y="452" width="120" height="64" as="geometry" /></mxCell>
+        <mxCell id="sa2" value="Storage Account&#10;(Blob + Files)" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1"><mxGeometry x="820" y="556" width="180" height="58" as="geometry" /></mxCell>
+        <mxCell id="mi2" value="Managed Identity&#10;(Blob, least-priv)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1"><mxGeometry x="590" y="596" width="160" height="44" as="geometry" /></mxCell>
+
+        <mxCell id="leg" value="Javni IP postoji samo na jump hostu. Spoke mreze su peerane samo na hub, ne medusobno (programeri se ne vide).&#10;Tagovi na svim resursima: project=techsprint, environment=testing. RBAC je prikazan na zasebnom dijagramu." style="text;html=1;align=left;verticalAlign=top;fillColor=#f5f5f5;strokeColor=#999999;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="50" y="740" width="990" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" edge="1" parent="1" source="inet" target="pubip"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;" edge="1" parent="1" source="pubip" target="jump"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;" edge="1" parent="1" source="jump" target="hubvnet"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e4" value="VNet peering" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;" edge="1" parent="1" source="hubvnet" target="vnet1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e5" value="VNet peering" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;" edge="1" parent="1" source="hubvnet" target="vnet2"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;exitX=0;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="vnet1" target="lb1"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="60" y="440"/><mxPoint x="60" y="541"/></Array></mxGeometry></mxCell>
+        <mxCell id="e7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.2;entryX=0.25;entryY=1;" edge="1" parent="1" source="lb1" target="vm1a"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="270" y="526"/></Array></mxGeometry></mxCell>
+        <mxCell id="e8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.5;entryX=0.25;entryY=1;" edge="1" parent="1" source="lb1" target="vm1b"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="400" y="541"/></Array></mxGeometry></mxCell>
+        <mxCell id="e9" value="mount" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;endArrow=open;exitX=0.75;exitY=1;" edge="1" parent="1" source="vm1b" target="sa1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e10" value="assigned" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;endArrow=open;exitX=0.9;exitY=0;entryX=0;entryY=0.5;" edge="1" parent="1" source="mi1" target="vm1a"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="214" y="484"/></Array></mxGeometry></mxCell>
+        <mxCell id="e11" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;exitX=0;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="vnet2" target="lb2"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="580" y="440"/><mxPoint x="580" y="541"/></Array></mxGeometry></mxCell>
+        <mxCell id="e12" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.2;entryX=0.25;entryY=1;" edge="1" parent="1" source="lb2" target="vm2a"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="790" y="526"/></Array></mxGeometry></mxCell>
+        <mxCell id="e13" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.5;entryX=0.25;entryY=1;" edge="1" parent="1" source="lb2" target="vm2b"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="920" y="541"/></Array></mxGeometry></mxCell>
+        <mxCell id="e14" value="mount" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;endArrow=open;exitX=0.75;exitY=1;" edge="1" parent="1" source="vm2b" target="sa2"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e15" value="assigned" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;endArrow=open;exitX=0.9;exitY=0;entryX=0;entryY=0.5;" edge="1" parent="1" source="mi2" target="vm2a"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="734" y="484"/></Array></mxGeometry></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,55 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Azure RBAC" id="az-rbac-1">
+    <mxGraphModel dx="1040" dy="780" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1080" pageHeight="760" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="title" value="Azure RBAC - useri iz CSV-a (Entra), grupe, role, resource grupe" style="text;html=1;fontSize=16;fontStyle=1;align=center;" vertex="1" parent="1">
+          <mxGeometry x="160" y="10" width="760" height="30" as="geometry" />
+        </mxCell>
+
+        <mxCell id="csv" value="data/users.csv&#10;(ime;prezime;rola)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="60" y="58" width="160" height="46" as="geometry" />
+        </mxCell>
+
+        <mxCell id="entra" value="Microsoft Entra ID (Azure AD)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#6c8ebf;verticalAlign=top;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="50" y="130" width="560" height="470" as="geometry" />
+        </mxCell>
+
+        <mxCell id="hU" value="Korisnici" style="text;html=1;fontStyle=1;align=center;" vertex="1" parent="1"><mxGeometry x="80" y="160" width="160" height="20" as="geometry" /></mxCell>
+        <mxCell id="hG" value="Grupe" style="text;html=1;fontStyle=1;align=center;" vertex="1" parent="1"><mxGeometry x="360" y="160" width="170" height="20" as="geometry" /></mxCell>
+
+        <mxCell id="uAna" value="ana-anic&#10;(devops_lead)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1"><mxGeometry x="80" y="210" width="160" height="46" as="geometry" /></mxCell>
+        <mxCell id="uLuka" value="luka-lukic&#10;(developer)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1"><mxGeometry x="80" y="320" width="160" height="46" as="geometry" /></mxCell>
+        <mxCell id="uMarko" value="marko-maric&#10;(developer)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1"><mxGeometry x="80" y="430" width="160" height="46" as="geometry" /></mxCell>
+
+        <mxCell id="gLeads" value="Grupa: leads" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1"><mxGeometry x="360" y="210" width="170" height="46" as="geometry" /></mxCell>
+        <mxCell id="gDev" value="Grupa: developers" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1"><mxGeometry x="360" y="380" width="170" height="46" as="geometry" /></mxCell>
+
+        <mxCell id="rgHub" value="RG: ts-test-hub-rg" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1"><mxGeometry x="760" y="180" width="250" height="46" as="geometry" /></mxCell>
+        <mxCell id="rgLuka" value="RG: ts-test-luka-lukic-rg" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1"><mxGeometry x="760" y="320" width="250" height="46" as="geometry" /></mxCell>
+        <mxCell id="rgMarko" value="RG: ts-test-marko-maric-rg" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1"><mxGeometry x="760" y="440" width="250" height="46" as="geometry" /></mxCell>
+
+        <mxCell id="rdef1" value="Custom rola: ts-test-vm-operator&#10;read + start / restart / deallocate / powerOff&#10;Programer pali i gasi SAMO svoje VM-ove" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=#d5e8d4;strokeColor=#82b366;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="50" y="630" width="470" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="rdef2" value="Ugradena rola: Virtual Machine Contributor&#10;Voditelj (grupa leads) upravlja svim VM-ovima&#10;u svim resource grupama" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=#f8cecc;strokeColor=#b85450;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="540" y="630" width="470" height="80" as="geometry" />
+        </mxCell>
+
+        <mxCell id="c0" value="kreira usere" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" edge="1" parent="1" source="csv" target="entra"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <mxCell id="m1" value="clan" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;" edge="1" parent="1" source="uAna" target="gLeads"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="m2" value="clan" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;" edge="1" parent="1" source="uLuka" target="gDev"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="m3" value="clan" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;" edge="1" parent="1" source="uMarko" target="gDev"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <mxCell id="a1" value="vm-operator (custom)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#82b366;" edge="1" parent="1" source="uLuka" target="rgLuka"><mxGeometry x="-0.2" relative="1" as="geometry" /></mxCell>
+        <mxCell id="a2" value="vm-operator (custom)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#82b366;" edge="1" parent="1" source="uMarko" target="rgMarko"><mxGeometry x="-0.2" relative="1" as="geometry" /></mxCell>
+        <mxCell id="a3" value="VM Contributor" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#b85450;dashed=1;exitX=1;exitY=0.3;entryX=0;entryY=0.5;" edge="1" parent="1" source="gLeads" target="rgHub"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="620" y="224"/><mxPoint x="620" y="203"/></Array></mxGeometry></mxCell>
+        <mxCell id="a4" value="VM Contributor" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#b85450;dashed=1;exitX=1;exitY=0.6;entryX=0;entryY=0.15;" edge="1" parent="1" source="gLeads" target="rgLuka"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="660" y="238"/><mxPoint x="660" y="327"/></Array></mxGeometry></mxCell>
+        <mxCell id="a5" value="VM Contributor" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#b85450;dashed=1;exitX=1;exitY=0.85;entryX=0;entryY=0.15;" edge="1" parent="1" source="gLeads" target="rgMarko"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="700" y="249"/><mxPoint x="700" y="447"/></Array></mxGeometry></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

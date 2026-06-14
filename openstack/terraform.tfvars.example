@@ -1,0 +1,23 @@
+# Kopiraj u terraform.tfvars i popuni. terraform.tfvars je u .gitignore.
+# Za pure-scripts (samo validate) ovo ne treba ispunjavati.
+
+# Autentikacija (iz RH Academy openrc / API Access)
+os_auth_url            = "https://PUBLIC_IP:13000/v3"
+os_user_name           = "student"
+os_password            = "..."        # drzi izvan gita
+os_project_name        = "student-project"
+os_user_domain_name    = "Default"
+os_project_domain_name = "Default"
+os_region              = "regionOne"
+
+# Parametri okruzenja (provjeri stvarne nazive: openstack flavor/image/network list)
+flavor_name           = "m1.medium"
+jump_flavor_name      = "m1.small"
+image_name            = "Rocky-9"
+external_network_name = "provider-datacentre"
+
+# Javni SSH kljuc za pristup instancama
+ssh_public_key = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJzz7MLJjHmotKvX+B3LxpK7Lb36aXIVu5dZYB4D0m9K iruo-techsprint"
+
+# Putanja do CSV-a (opcionalno, default je ../data/users.csv)
+# csv_path = "../data/users.csv"

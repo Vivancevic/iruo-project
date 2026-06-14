@@ -1,0 +1,20 @@
+# Kopiraj u terraform.tfvars i popuni. terraform.tfvars je u .gitignore.
+# Za pure-scripts (samo validate) ovo ne treba ispunjavati.
+
+# Pretplata i regija
+subscription_id = "00000000-0000-0000-0000-000000000000"   # tvoj Azure subscription ID
+location        = "westeurope"
+
+# Entra domena za UPN korisnika (verificirana domena tenanta ili .onmicrosoft.com)
+entra_domain = "algebra.hr"
+
+# Velicine VM-ova
+vm_size      = "Standard_B2s"
+jump_vm_size = "Standard_B1s"
+
+# Admin korisnik i javni SSH kljuc na VM-ovima
+admin_username = "azureuser"
+ssh_public_key = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJzz7MLJjHmotKvX+B3LxpK7Lb36aXIVu5dZYB4D0m9K iruo-techsprint"
+
+# Putanja do CSV-a (opcionalno, default je ../data/users.csv)
+# csv_path = "../data/users.csv"
